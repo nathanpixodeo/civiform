@@ -4,7 +4,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static j2html.TagCreator.br;
 import static j2html.TagCreator.button;
 import static j2html.TagCreator.div;
-import static j2html.TagCreator.header;
 import static j2html.TagCreator.img;
 import static j2html.TagCreator.link;
 import static j2html.TagCreator.meta;
@@ -20,7 +19,6 @@ import static views.BaseHtmlView.getCsrfToken;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import j2html.tags.specialized.DivTag;
-import j2html.tags.specialized.HeaderTag;
 import j2html.tags.specialized.ScriptTag;
 import j2html.tags.specialized.SectionTag;
 import j2html.tags.specialized.SpanTag;
@@ -244,8 +242,8 @@ public class BaseHtmlLayout {
                     .attr("focusable", false)
                     .with(title("Lock").withId("banner-lock-title-default")));
 
-    HeaderTag bannerHeader =
-        header()
+    DivTag bannerHeader =
+        div()
             .withClass("usa-banner__header")
             .with(
                 div()

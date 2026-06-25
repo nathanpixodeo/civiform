@@ -114,11 +114,12 @@ public class BaseHtmlLayoutTest extends ResetPostgres {
   }
 
   @Test
-  public void getGovBanner_returnsBannerWithHeader() {
+  public void getGovBanner_returnsBannerWithHeaderDiv() {
     SectionTag banner = layout.getGovBanner(Optional.empty());
 
-    String header = String.format("<header class=\"%s", "usa-banner__header");
-    assertThat(banner.render()).contains(header);
+    String headerDiv = String.format("<div class=\"%s", "usa-banner__header");
+    assertThat(banner.render()).contains(headerDiv);
+    assertThat(banner.render()).doesNotContain("<header class=\"usa-banner__header");
   }
 
   @Test
